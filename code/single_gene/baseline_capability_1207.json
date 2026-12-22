@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-07",
+  "task": "Within each cellline hold out target genes: K562/RPE1/HepG2, 3 target splits ×3 model seeds; no test-guided selection",
+  "status": "capability_audit_not_training_results",
+  "models": [
+    {
+      "name": "GEARS",
+      "status": "native_execute",
+      "interface": "PertData on development cells; frozen train/val target roles; GEARS.train and predict([[target_symbol]]) from train controls",
+      "inputs": "Normalized/logRNA, target IDs, native GO graph; no held-out RNA",
+      "budget": "Reuse verified v14/v16 native 15-epoch budget; fix before fitting, 3 seeds; do not tune using test",
+      "source": "https://github.com/snap-stanford/GEARS",
+      "local": "work/v14/run_gears_paper_v14.py; work/v16 native runner",
+      "gate": "Exact gene universe/order; GO target coverage and no test loaders"
+    },
+    {
+      "name": "Scouter",
+      "status": "native_execute",
+      "interface": "ScouterData.setup_ad(slim=False), train_adata role=train, val_adata role=val + training control reference; Scouter.train; pred([gene+'+ctrl'],300)",
+      "inputs": "RNA, full frozen GenePT embeddings, target metadata; inference training controls only",
+      "budget": "40 epochs, lambda .5, lr .001, patience5; 3 seeds",
+      "source": "https://github.com/PancakeZoy/scouter",
+      "local": "work/v16/run_scouter_hepg2_v16.py",
+      "gate": "Inspect actual repository remote URL; assert complete embedding coverage; val ctrl references never validation perturbation scores"
+    },
+    {
+      "name": "biolord",
+      "status": "native_execute",
+      "interface": "Biolord.setup_anndata ordered perturbation_neighbors; native GO top21 pseudobulk recipe, model.predict(training_ctrl with query GO attributes)",
+      "inputs": "Training pseudobulk, validation for early stopping, metadata-only GO of all declared targets",
+      "budget": "AST-read native cellline recipe; HepG2 pre-specified K562 transfer; all max_epochs and early stopping recorded; 3 seeds",
+      "source": "https://github.com/nitzanlab/biolord",
+      "local": "work/v16/run_biolord_hepg2_v16.py",
+      "gate": "Full GO coverage, training-only control mean, no validation response copy at query"
+    },
+    {
+      "name": "CPA",
+      "status": "native_NA_unseen_target",
+      "interface": "CPA.setup_anndata builds categorical pert_encoder; separate learned embedding per train intervention; predict can compose seen components",
+      "inputs": "RNA, categorical intervention, dose, covariates",
+      "budget": "No meaningless native fit for unsupported strict held-out single genes; retain 40epoch recipe only for separately defined seen-component combination task",
+      "source": "https://github.com/theislab/cpa",
+      "local": "work/repos/gene_benchmark/cpa/cpa/_model.py:pert_encoder; work/v14/run_cpa_paper_v14.py",
+      "gate": "Report seen_training_components and every test component absent; never extend_categories and treat random/untrained embeddings as trained unseen predictors"
+    },
+    {
+      "name": "scGen",
+      "status": "native_NA_unseen_target",
+      "interface": "SCGEN.predict(ctrl_key,stim_key,adata_to_predict) computes latent_stim minus latent_ctrl from self.adata observed stim cells",
+      "inputs": "Observed response to same stimulation in training; target-cell control for transfer",
+      "budget": "No fit for unsupported task; cross-cell transfer of an observed perturbation is a different benchmark",
+      "source": "https://github.com/theislab/scgen",
+      "local": "work/repos/gene_benchmark/scgen/scgen/_scgen.py:predict",
+      "gate": "For held-out stim_key train stim_x is empty. Pooling all KO into generic stimulus discards target identity and is not native target prediction"
+    },
+    {
+      "name": "scPRAM",
+      "status": "native_NA_unseen_target",
+      "interface": "VAE, OT-derived displacement from observed control/treated pairs; attention transfers same observed treatment to unobserved cell type",
+      "inputs": "Observed training treatment response; no native unseen gene descriptor interface in published task",
+      "budget": "No fit for unsupported task; if a new official gene descriptor variant appears audit separately",
+      "source": "https://github.com/jiang-q19/scPRAM",
+      "paper": "https://doi.org/10.1093/bioinformatics/btae244",
+      "gate": "Repository current 0.1.0 changed prediction defaults; paper version0.0.2 vs current must pin, never claim newest validation proves biological improvement"
+    },
+    {
+      "name": "PerturbNet",
+      "status": "native_supported_pending_adapter",
+      "interface": "Author Tutorial_PerturbNet_Genetic.ipynb: genetic descriptor encoder + cell state VAE/scVI decoder + conditional invertible neural network; query descriptors for unseen genes",
+      "inputs": "Train-only RNA for cell latent decoder/flow; GO or author genetic descriptor from metadata for train and query; pretrained descriptor weights provenance",
+      "budget": "Extract native genetic tutorial stage-specific epochs/lr/batch before lock; no guessed budget. One pilot for software only, then fixed 3seeds×3splits×3contexts if supported descriptors cover",
+      "source": "https://github.com/welch-lab/PerturbNet",
+      "paper": "https://doi.org/10.1038/s44320-025-00131-3",
+      "dependencies": "Stable Python3.7 + adapted scVI0.7.1, cINN; official no-TensorFlow Python3.10 beta PerturbNet0.0.3b1; isolate environment",
+      "gate": "Need exact notebook code+descriptor vocabulary+decode API. Do not load author Norman-response trained decoder as clean K562 unseen benchmark. Current pending is not native NA."
+    },
+    {
+      "name": "CellOracle",
+      "status": "native_partial_TF_only",
+      "interface": "Oracle.import_anndata_as_normalized_count(train controls); promoter TF prior or ATAC+motif prior; fit_GRN_for_simulation; simulate_shift({TF:0},n_propagation=3)",
+      "inputs": "Train control RNA and validated regulatory prior. Own ATAC not mandatory when official promoter prior is used",
+      "budget": "Native control-only GRN alpha1, PCA30,KNN30, propagation3 as pre-specified legacy budget",
+      "source": "https://morris-lab.github.io/CellOracle.documentation/",
+      "local": "work/v14/run_celloracle_paper_v14.py",
+      "gate": "Only measured TF with active outgoing regulation; KO simulation approximates CRISPRi and is not general gene response predictor. Partial coverage separate table; never complete unsupported predictions with zeros"
+    },
+    {
+      "name": "GenePT",
+      "status": "representation_plus_trainable_head",
+      "interface": "Frozen GenePT gene text vectors; fit same declared response prediction head on train targets; validation alpha selection; query unseen target vectors",
+      "inputs": "Published text-based gene embeddings, canonical target IDs, train RNA labels; optional context features must match common head protocol",
+      "budget": "Shared ridge head alpha grid .01,.1,1,10,100,1000 with train-only standardization and inner-val; no backbone retrain",
+      "source": "https://github.com/yiqunchen/GenePT",
+      "gate": "Label GenePT+supervised common head, never GenePT zero-shot RNA model. GenePT already used within Scouter/ePerturb; explain shared resource."
+    },
+    {
+      "name": "scFoundation",
+      "status": "base_RNA_counterfactual_NA; supervised_downstream_available",
+      "interface": "Base inference returns cell/gene contextual representations or reconstructed expression, not a validated target-conditioned counterfactual. Official GEARS integration trains a downstream perturbation model",
+      "inputs": "19,264-gene standardized index, pretrained weight mapping; trained GEARS task head or separate unified head",
+      "budget": "For supervised variant same frozen embeddings+head protocol; official GEARS variant separately named scFoundation-GEARS and native budget",
+      "source": "https://github.com/biomap-research/scFoundation",
+      "gate": "Missing source genes are not observed zeros: native padding policy/coverage explicit. Frozen base reconstruction must not be used as perturbed RNA."
+    },
+    {
+      "name": "scGPT",
+      "status": "base_RNA_counterfactual_NA; task_weight_external_exposure",
+      "interface": "Base Transformer embeddings/masked expression; perturbation TransformerGenerator.pred_perturb requires task architecture and trained task checkpoint",
+      "inputs": "Published vocab/weights+architecture, normalized/binned RNA as required; perturbation task weights for direct prediction",
+      "budget": "Frozen released task weights: zero retraining, separate exposure/coverage table. Embedding+common trained head separately named",
+      "source": "https://github.com/bowang-lab/scGPT",
+      "local": "work/v14/run_scgpt_frozen_paper_v14.py",
+      "gate": "Exact checkpoint perturbation architecture/key coverage; record dataset/target response exposure; base masked reconstruction not counterfactual"
+    },
+    {
+      "name": "STATE",
+      "status": "released_task_weight_external_supervision_only",
+      "interface": "Official ST predictor with model-specific gene panel, control context, perturbation covariates; SE embeddings alone not RNA perturbation head",
+      "inputs": "Task-specific checkpoint/config; complete input gene identity mapping and required normalization",
+      "budget": "No retraining released task weights, separate table; do not import task-response weights into clean train-only native competition",
+      "source": "https://github.com/ArcInstitute/state",
+      "weights": "https://huggingface.co/datasets/arcinstitute/Replogle-Nadig-Models",
+      "gate": "Known HepG2 task data exposure, also K562/RPE author Replogle datasets overlap. Inspect exact release split rather than assuming all held-out targets unseen."
+    }
+  ],
+  "execution_order": [
+    "Start GEARS/Scouter/biolord using confirmed v16 adapters",
+    "Run metadata-only audit CPA/scGen/scPRAM structural support; report native NA, not synthetic scores",
+    "Clone/pin PerturbNet, inspect genetic tutorial stages and vocabulary; implement actual native adapter after API verified",
+    "Run CellOracle TF-only diagnostic separately if coverage nonempty",
+    "GenePT/common supervised head, scFoundation/common head, scGPT/common head distinct from native released-weight predictions",
+    "Freeze all task configs/coverage/weights before held-out score; native clean vs external-supervised tables separate"
+  ]
+}
+

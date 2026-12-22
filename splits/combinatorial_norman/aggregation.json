@@ -1,0 +1,9 @@
+{
+  "source": "/cluster3/labData/rchen/ePerturb/data/raw/scperturb/NormanWeissman2019_filtered.h5ad",
+  "normalization": "per-cell counts / total * 10000, log1p, then condition mean",
+  "n_cells": 111445,
+  "n_genes_raw": 33694,
+  "n_genes_panel": 4673,
+  "seconds": 28.195729970932007,
+  "control": "ctrl"
+}

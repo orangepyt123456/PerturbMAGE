@@ -1,0 +1,8 @@
+{
+  "targets": 105,
+  "conditions": 237,
+  "channels": 24,
+  "kernel_source": "/cluster3/labData/rchen/ePerturb/data/processed/benchmarks/gene_v1_5/features/norman",
+  "post_source": "/cluster3/labData/rchen/ePerturb/data/processed/benchmarks/gene_v1_4/datasets/norman",
+  "note": "Historical label-independent condition kernels; Post from single-target frozen features, graph block zeroed, symmetric sum/abs/product/count. Historical prior exposure possible."
+}

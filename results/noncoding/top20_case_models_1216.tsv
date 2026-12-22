@@ -1,0 +1,5 @@
+element	case	model	K	candidates	hits	nearest	random_expected	source
+Enhancer	K562 chr16:2156583:2156884	K562 magnitude ridge + gene correction (distance)	20	27	17.0	16.0	14.814814814814817	enh/top20_cases/examples.tsv
+Promoter	WTC11 chr11:65720380:65720681	WTC11 magnitude ridge + gene correction (distance + chromatin)	20	21	20.0	19.0	19.047619047619047	enh/top20_cases/examples.tsv
+Silencer	PBX3_Claudia	Transfer prediction: frozen K562 distance magnitude model	20	22	19.0	19.0	18.181818181818183	sil/results_archive/bulk_case_topk.tsv
+Insulator	WTC11 chr17:7356041:7356342 (reference)	Full: Agent + Post	20	23	19.0	17.0	17.391304347826086	ins/model_v1/top20_cases.tsv

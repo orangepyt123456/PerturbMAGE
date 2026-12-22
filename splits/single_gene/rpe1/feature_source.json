@@ -1,0 +1,20 @@
+{
+  "path": "/cluster3/labData/rchen/ePerturb/data/processed/benchmarks/gene_v1_5/features/replogle_rpe1_essential",
+  "active_channels": [
+    "fm_geneformer",
+    "fm_scfoundation",
+    "fm_scgpt",
+    "lit_extri",
+    "lit_genept",
+    "pathway_go",
+    "pathway_hallmark",
+    "pathway_kegg",
+    "pathway_reactome",
+    "ppi_string",
+    "tf_collectri",
+    "tf_dorothea",
+    "tf_signor",
+    "tf_trrust"
+  ],
+  "historical_panel_and_priors": true
+}

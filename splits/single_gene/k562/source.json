@@ -1,0 +1,112 @@
+{
+  "name": "k562",
+  "source": "/cluster3/labData/rchen/ePerturb/data/processed/benchmarks/gene_v1_4/datasets/replogle_k562_essential",
+  "source_truth": [
+    "/cluster3/labData/rchen/ePerturb/data/processed/benchmarks/gene_v1_4/datasets/replogle_k562_essential/truth.npz"
+  ],
+  "n_targets": 1062,
+  "excluded": [
+    {
+      "condition": "BOP1+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "C12orf45+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "CASP8AP2+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "CCDC84+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "CD3EAP+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "CENPJ+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "DDX52+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "EPRS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "FAM136A+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "GARS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "IARS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "KARS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "LARS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "N6AMT1+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "NARS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "NCL+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "NEPRO+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "PHB+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "PRPF4B+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "PSMB3+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "RARS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "TWISTNB+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "VARS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "WDR61+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "ZNRD1+ctrl",
+      "reason": "not_unique_prior_single_target"
+    }
+  ],
+  "panel": "Frozen historical source panel, NOT recomputed for each new split; data already exposed. Strict nested fitting does not imply fresh data or panel independence.",
+  "source_cells": "/cluster3/labData/rchen/ePerturb/data/processed/benchmarks/gene_v1_4/datasets/replogle_k562_essential/cells.h5ad"
+}

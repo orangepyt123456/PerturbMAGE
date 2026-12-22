@@ -1,0 +1,164 @@
+{
+  "name": "rpe1",
+  "source": "/cluster3/labData/rchen/ePerturb/data/processed/benchmarks/gene_v1_4/datasets/replogle_rpe1_essential",
+  "source_truth": [
+    "/cluster3/labData/rchen/ePerturb/data/processed/benchmarks/gene_v1_4/datasets/replogle_rpe1_essential/truth.npz"
+  ],
+  "n_targets": 1496,
+  "excluded": [
+    {
+      "condition": "BOP1+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "C5orf30+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "C9orf16+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "CASP8AP2+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "CCDC115+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "CCDC130+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "CCDC84+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "CCNQ+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "CD3EAP+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "CENPJ+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "CWC25+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "CYFIP1+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "DDX52+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "EPRS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "FAM136A+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "GARS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "H2AFZ+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "IARS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "KARS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "LARS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "MLLT6+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "NARS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "NBPF12+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "NCL+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "PHB+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "PRPF4B+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "PSMB3+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "RARS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "SPATA5+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "SPATA5L1+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "TBCE+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "TUBGCP5+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "VARS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "WARS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "WDR61+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "YARS+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "ZNF720+ctrl",
+      "reason": "not_unique_prior_single_target"
+    },
+    {
+      "condition": "ZNRD1+ctrl",
+      "reason": "not_unique_prior_single_target"
+    }
+  ],
+  "panel": "Frozen historical source panel, NOT recomputed for each new split; data already exposed. Strict nested fitting does not imply fresh data or panel independence.",
+  "source_cells": "/cluster3/labData/rchen/ePerturb/data/processed/benchmarks/gene_v1_4/datasets/replogle_rpe1_essential/cells.h5ad"
+}

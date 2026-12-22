@@ -1,0 +1,12 @@
+{
+  "name": "hepg2",
+  "source": "/cluster3/labData/rchen/ePerturb/data/processed/benchmarks/gene_v1_6/independent_benchmark/datasets/hepg2",
+  "source_truth": [
+    "/cluster3/labData/rchen/ePerturb/data/processed/benchmarks/gene_v1_6/independent_benchmark/datasets/hepg2/truth_development.npz",
+    "/cluster3/labData/rchen/ePerturb/data/processed/benchmarks/gene_v1_6/independent_benchmark/datasets/hepg2/truth_test.npz"
+  ],
+  "n_targets": 949,
+  "excluded": [],
+  "panel": "Frozen historical source panel, NOT recomputed for each new split; data already exposed. Strict nested fitting does not imply fresh data or panel independence.",
+  "source_cells": "/cluster3/labData/rchen/ePerturb/data/processed/benchmarks/gene_v1_6/independent_benchmark/datasets/hepg2/cells_development.h5ad"
+}

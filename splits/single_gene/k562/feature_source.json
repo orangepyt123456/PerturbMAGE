@@ -1,0 +1,30 @@
+{
+  "path": "/cluster3/labData/rchen/ePerturb/data/processed/benchmarks/gene_v1_5/features/replogle_k562_essential",
+  "active_channels": [
+    "fm_geneformer",
+    "fm_geneformer_attention",
+    "fm_geneformer_hidden",
+    "fm_scfoundation",
+    "fm_scfoundation_attention",
+    "fm_scfoundation_hidden",
+    "fm_scgpt",
+    "fm_scgpt_attention",
+    "fm_scgpt_hidden",
+    "grn_grnboost2",
+    "grn_ppcor",
+    "grn_scenic",
+    "lit_extri",
+    "lit_genept",
+    "pathway_go",
+    "pathway_hallmark",
+    "pathway_kegg",
+    "pathway_reactome",
+    "ppi_string",
+    "tf_chip_k562",
+    "tf_collectri",
+    "tf_dorothea",
+    "tf_signor",
+    "tf_trrust"
+  ],
+  "historical_panel_and_priors": true
+}

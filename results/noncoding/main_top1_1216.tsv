@@ -1,0 +1,25 @@
+element	cell	method	sites	rate
+Enhancer candidate	K562	Agent	27	0.14814814814814814
+Enhancer candidate	WTC11	Agent	30	0.26666666666666666
+Promoter	K562	Agent	8	0.625
+Promoter	WTC11	Agent	12	0.4166666666666667
+CTCF candidate	K562	Agent	16	0.125
+CTCF candidate	WTC11	Agent	24	0.25
+Enhancer candidate	K562	Post	27	0.37037037037037035
+Enhancer candidate	WTC11	Post	30	0.3
+Promoter	K562	Post	8	0.0
+Promoter	WTC11	Post	12	0.08333333333333333
+CTCF candidate	K562	Post	16	0.3125
+CTCF candidate	WTC11	Post	24	0.5
+Enhancer candidate	K562	Full	27	0.3333333333333333
+Enhancer candidate	WTC11	Full	30	0.16666666666666666
+Promoter	K562	Full	8	0.5
+Promoter	WTC11	Full	12	0.4166666666666667
+CTCF candidate	K562	Full	16	0.1875
+CTCF candidate	WTC11	Full	24	0.5
+Enhancer candidate	K562	Nearest gene	27	0.3333333333333333
+Enhancer candidate	WTC11	Nearest gene	30	0.3
+Promoter	K562	Nearest gene	8	0.625
+Promoter	WTC11	Nearest gene	12	0.4166666666666667
+CTCF candidate	K562	Nearest gene	16	0.3125
+CTCF candidate	WTC11	Nearest gene	24	0.3333333333333333

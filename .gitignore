@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.ipynb_checkpoints/
+*.h5ad
+*.fa
+*.fai
+*.bam
+*.bigWig
+*.bw
+*.pt
+*.ckpt
+*.joblib
+*.npz
+*.tar.gz
+logs/
