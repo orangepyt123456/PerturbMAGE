@@ -94,7 +94,8 @@ PerturbMAGE/
 │   └── analysis_figures/      # Ablation tables, UHRF1-DNMT1 / ZBTB17-MYC interpretability, paper figures
 ├── splits/
 │   ├── single_gene/           # Exact train/val/test split JSONs & feature applicability manifests
-│   └── combinatorial_norman/  # Exact random & combination split JSONs (seeds 120701–120703)
+│   ├── combinatorial_norman/  # Exact random & combination split JSONs (seeds 120701–120703)
+│   └── noncoding/             # Exact locus-grouped DC-TAP enhancer, promoter & CTCF split tables
 ├── results/                   # Aggregated benchmark CSV/TSV tables, ablations, verification JSONs
 ├── figures/                   # Publication PDF & PNG figures
 ├── docs/
@@ -118,9 +119,18 @@ For external baseline comparisons (`GEARS`, `Scouter`, `biolord`), install each 
 
 ---
 
-## Data & Reproduction
+## Quick Out-of-the-Box Verification & Figure Reproduction
 
-Large raw single-cell datasets (`*.h5ad`, `hg38.fa`, full prior matrices) are publicly hosted on GEO / Zenodo / ENCODE and are not bundled inside Git to stay within GitHub file limits. See [`docs/DATA_MANIFEST.md`](docs/DATA_MANIFEST.md) for all accession numbers and [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for exact commands to reproduce single-gene, combinatorial, and noncoding benchmarks.
+Verify all 36 rows of the Norman K562 summary table (`max_diff < 1e-10`) and regenerate publication-size Fig. 3 directly from the public `results/` tables (no raw data or GPU needed):
+
+```bash
+pip install -r requirements.txt
+python code/analysis_figures/replot_from_results.py
+```
+
+## Full Data & Retraining
+
+Large raw single-cell datasets (`*.h5ad`, `hg38.fa`, full prior matrices) are publicly hosted on GEO / Zenodo / ENCODE and are not bundled inside Git to stay within GitHub file limits. See [`docs/DATA_MANIFEST.md`](docs/DATA_MANIFEST.md) for the complete 24-channel prior version & provenance manifest and [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for exact retraining commands, reference environment versions, and upstream baseline commits.
 
 ---
 
